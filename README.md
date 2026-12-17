@@ -1,50 +1,95 @@
-# Divyansh Sharma — Data × AI × Engineering Portfolio
+# 💼 Divyansh Sharma | Personal Portfolio
 
-A responsive portfolio built with React, Bootstrap CSS, custom CSS media queries, JavaScript, Node.js and Express. It presents resume-backed projects and loads public GitHub profile/repository data through a small REST API.
+## 📖 Overview
+This repository contains a responsive personal portfolio website. It presents profile information, skills, projects, and GitHub activity. The project uses a React frontend and an Express backend, with GitHub data loaded through server-side API routes.
 
-## Stack
+## 💡 Motivation
+A portfolio gives visitors one place to learn about a developer's work and find links to projects. This application also demonstrates how a React interface can work with a small backend and an external API.
 
-- **Frontend:** React 18, JavaScript, Bootstrap 5 CSS, custom CSS and responsive media queries
-- **Backend:** Node.js and Express
-- **REST API:** `/api/profile`, `/api/projects`, `/api/github/profile`, `/api/github/repos`, `/api/health`
-- **Database:** MySQL is intentionally not included. The portfolio content is static configuration and GitHub supplies the live repository feed, so persistence is not needed.
+## ✨ Features
+- Responsive portfolio layout for desktop and mobile screens.
+- Sections for profile details, skills, and projects.
+- Project filters for areas such as machine learning, computer vision, NLP, and full-stack development.
+- Backend API routes for profile, project, GitHub profile, repository, and health data.
+- GitHub API data caching for 10 minutes to reduce repeated requests.
+- Production build support through Vite.
+- Express serves the built frontend in production.
 
-## Run locally
+## 🧰 Tech Stack
+- **Frontend:** React 18, React DOM, Bootstrap 5, CSS, JavaScript
+- **Build tool:** Vite 5
+- **Backend:** Node.js and Express 4
+- **Development tools:** npm and concurrently
+- **External data:** GitHub REST API
 
-Requires Node.js 18 or newer.
+## 🏗 Architecture
+```mermaid
+flowchart TD
+    A[Visitor browser] --> B[React and Vite frontend]
+    B --> C[Express API server]
+    C --> D[Portfolio data configuration]
+    C --> E[GitHub REST API]
+    E --> F[10-minute server cache]
+    F --> C
+    D --> C
+    C --> B
+```
+
+## 🔬 Methodology
+1. React components render the portfolio pages and project information.
+2. Bootstrap and CSS make the layout responsive.
+3. The frontend requests profile, project, and GitHub information from the Express API.
+4. Express reads local portfolio content from `src/data/portfolioData.js` and requests GitHub information when needed.
+5. GitHub responses are cached for 10 minutes.
+6. Vite builds the frontend for production, and Express serves the built files.
+
+## 📦 Installation
+Requirements:
+- Node.js 18 or later.
+- npm.
+
+Install project dependencies:
 
 ```bash
 npm install
+```
+
+An optional `GITHUB_USERNAME` environment variable can be used to set the GitHub account used by the backend. Check the project configuration for its default value.
+
+## ▶️ Execution
+Start the development environment:
+
+```bash
 npm run dev
 ```
 
-- React/Vite frontend: `http://localhost:5173`
-- Express API: `http://localhost:5000`
+The development setup starts the Vite frontend and the Express API. The default ports described by the project are `5173` for the frontend and `5000` for the API.
 
-## Production build
+Create a production build:
 
 ```bash
 npm run build
+```
+
+Start the production server:
+
+```bash
 npm start
 ```
 
-The Express server serves the production build from `dist/` and exposes the REST endpoints under `/api`.
+Other available script:
 
-## GitHub data
+```bash
+npm run preview
+```
 
-The backend reads only public GitHub profile and repository data for `DivyanshSharmaji` using the GitHub REST API. It caches responses for 10 minutes and returns a clear API error if GitHub is unavailable or rate-limited.
+## 📊 Results
+The result is a working portfolio website that displays project and profile information and can show GitHub profile and repository data. The repository does not define a formal performance benchmark. Check the browser and the `/api/health` endpoint when testing a local deployment.
 
-To use another account, set `GITHUB_USERNAME` in the environment.
-
-## Content accuracy notes
-
-- Academic details, projects, skills, certifications and achievements were transcribed from the supplied one-page resume.
-- Four pinned public repositories previously identified are represented: E-Learning Content Recommendation System, Liver Tumor Segmentation, Palm Leaf Manuscript ROI and Quick Aid.
-- MEDIA MARK and English-to-Assamese translation are included as resume projects. Their matching repository URLs were not confirmed from the available public-profile snapshot, so the site does not invent links.
-- The resume reports a SacreBLEU score of `0.73`; the score scale should be confirmed against the original evaluation output before treating it as a published benchmark.
-- The public GitHub repository feed is dynamic. It should display the full public repository list when the site is run with network access and the GitHub API is available.
-- No medical performance metrics or unverified claims are fabricated.
-
-## Deployment
-
-Deploy as a Node web service with the build command `npm install && npm run build` and start command `npm start`. Set `PORT` if required by the host. No database or secrets are needed for the public GitHub API integration.
+## 🔮 Future Improvements
+- Add automated tests for API routes and React components.
+- Add clearer loading, empty, and API-error states.
+- Add accessibility checks for keyboard navigation and screen readers.
+- Add deployment instructions and a live-site link.
+- Add an API rate-limit and error-handling note.
+- Add screenshots of the desktop and mobile layouts.
